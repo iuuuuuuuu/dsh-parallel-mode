@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Parallel orchestration mode",
+    "description": "An agent mode that decides whether work should be split, dispatches parallel subagents when it pays off, keeps one-decision-one-statement, blocks idle waiting, and enables Agent Teams by default.",
+    "detail": "docs/DETAIL.md"
+  }
+}

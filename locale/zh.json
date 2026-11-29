@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "并行编排模式",
+    "description": "先判断值不值得拆，值得才派子代理并行推进；每轮只说明一次判断，禁用空等，默认开启 Agent Teams 共享任务板。",
+    "detail": "docs/DETAIL.md"
+  }
+}
