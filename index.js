@@ -130,6 +130,20 @@ export function apply(ctx, config) {
     return Promise.resolve(denial)
   })
 
+  // 第二道闸：tools.guard 是分层注册（不走事件），在 pre-execute 之后强制拒绝。
+  // 实测 pre-execute 监听在部分组合下没有生效，guard 作为主闸保留。
+  if (denyWaitAgent) {
+    try {
+      ctx.tools.guard(function (exec) {
+        if (exec === null || exec === undefined) return undefined
+        if (exec.name !== 'wait_agent') return undefined
+        return WAIT_AGENT_DENIAL
+      })
+    } catch {
+      // 服务不可用或旧版本：保留上面的 pre-execute 监听作为兜底。
+    }
+  }
+
   ctx.on('tools/post-execute', async function (exec, _result, next) {
     const decision = await next()
     const agent = exec === null || exec === undefined ? undefined : exec.agent
