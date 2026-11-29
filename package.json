@@ -30,5 +30,10 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iuuuuuuuu/dsh-parallel-mode.git"
+  },
+  "homepage": "https://github.com/iuuuuuuuu/dsh-parallel-mode#readme"
 }

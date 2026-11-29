@@ -15,10 +15,10 @@ DeepSeek Harness 的 **并行编排模式**：先判断值不值得拆，值得�
 
 ## 安装（GitHub）
 
-把本目录作为仓库根提交并推送，然后：
+本仓库：https://github.com/iuuuuuuuu/dsh-parallel-mode（私有）。目标机器需有 GitHub 凭据，然后：
 
 ```
-plugin_manager install_bundle target=github:<user>/<repo>
+plugin_manager install_bundle target=github:iuuuuuuuu/dsh-parallel-mode
 ```
 
 （`package.json` 已在根目录；仓库里不要嵌套该目录。）
