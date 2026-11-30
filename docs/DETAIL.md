@@ -25,7 +25,7 @@ plugin_manager install_bundle target=<本目录绝对路径>
 
 ## 配置
 
-- 提醒阈值：`index.js` 的 `DEFAULT_THRESHOLDS`（默认 `[8, 16]`）。
+- 提醒阈值：`index.js` 的 `DEFAULT_THRESHOLDS`（默认 `[8, 16]`）；每满 40 次未派发再升级提醒一次（`ESCALATION_COUNT`），要求在汇报里说明不可拆的理由。
 - 关闭 `wait_agent` 拒绝：把 `index.js` 中 `apply(ctx, config)` 的 `config.denyWaitAgent` 设为 `false`（需在预设插件行里传 config 或直接改默认）。
 - 子代理并行容量与递归深度：设置 → 插件 → Subagent（容量默认 8，深度默认 1）。
 - 不想默认开启 Agent Teams：删除 `cordis.patch.yml` 顶部的 `agent-team` 覆盖块，或在单个会话里关闭"使用智能体团队"。
