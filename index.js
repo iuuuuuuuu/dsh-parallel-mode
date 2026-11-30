@@ -59,6 +59,15 @@ function reminderText(count) {
     + '若确实不拆（单点改动、同一文件同一处逻辑、必须顺序依赖、体量很小），用一句话说明即可继续，同一轮不必重复声明，更不要为了并行而拆。'
 }
 
+/** 提醒升级档：阈值打满仍未派发时点名 Autonomous 承诺，要求汇报里说明。 */
+const ESCALATION_COUNT = 40
+
+function escalationText(count) {
+  return '并行提醒（第 ' + count + ' 次工具调用）：这是本轮的最终提醒。'
+    + '若你在做串行收尾（如等待编译、设备独占验证、单点调试），在下次给用户的汇报里用一句话说明"为什么这阶段不可拆"；'
+    + '否则把剩余工作切成互不影响的部分并行派发。长期目标（goal）推进中，"自主轮先重扫可并行项"是本模式的承诺，不要让提醒连续空转。'
+}
+
 /** 构造一条模型可见的 notice 上下文；形状与 dsh-llm 的 createUserMessage 一致。 */
 function createNotice(text, summary) {
   return Object.freeze({
@@ -162,10 +171,17 @@ export function apply(ctx, config) {
       : counters.get(agent)
     state.count += 1
     counters.set(agent, state)
-    if (!thresholds.includes(state.count) || state.fired.has(state.count)) return decision
+    if (state.fired.has(state.count)) return decision
+
+    let notice = null
+    if (thresholds.includes(state.count)) {
+      notice = createNotice(reminderText(state.count), '尚未派发 · ' + state.count + ' 次工具调用')
+    } else if (state.count > 0 && state.count % ESCALATION_COUNT === 0) {
+      notice = createNotice(escalationText(state.count), '长期未派发 · ' + state.count + ' 次')
+    }
+    if (notice === null) return decision
     state.fired.add(state.count)
 
-    const notice = createNotice(reminderText(state.count), '尚未派发 · ' + state.count + ' 次工具调用')
     const inherited = Array.isArray(decision.additionalContexts) ? decision.additionalContexts : []
     return Object.assign({}, decision, { additionalContexts: [notice].concat(inherited) })
   })
