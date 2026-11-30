@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-parallel-preset",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "DeepSeek Harness 并行编排模式：先判断是否拆分，值得才派子代理并行推进；默认开启 Agent Teams，禁用空等。",
   "type": "module",
   "main": "index.js",
